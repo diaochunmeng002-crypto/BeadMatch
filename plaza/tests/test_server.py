@@ -128,6 +128,23 @@ class HistoryPageTest(unittest.TestCase):
         self.assertIn("titleLink.href = game.url", page.text)
         self.assertIn("const item = document.createElement('div')", page.text)
 
+    def test_calc_levels_have_names_in_api_and_picker(self) -> None:
+        """串珠数感每级都带固定标题，下拉框和当前卡片共用同一名字。"""
+        data = self.client.get("/api/games/calc/levels").json()
+        self.assertEqual(
+            [row["name"] for row in data["levels"]],
+            ["数一数", "一样多", "比多少", "合起来", "拿走一些", "补到目标",
+             "拆成两组", "缺一个数", "连续与多组", "拆法找全", "凑数组合",
+             "带条件找全"],
+        )
+        card = self.client.get("/api/games/calc/random", params={"level": 9}).json()
+        self.assertEqual(card["level"], 9)
+        self.assertEqual(card["level_name"], "连续与多组")
+
+        script = self.client.get("/games/calc/static/app.js").text
+        self.assertIn("${level} 级 · ${name || '未命名'}（${count} 张）", script)
+        self.assertIn("p.level_name", script)
+
     def test_difficulty_settings_are_saved_and_loaded_by_game_pages(self) -> None:
         saved = self.client.put("/api/difficulty-settings",
                                 json={"hidden": {"beadsort": [1, 2]}})

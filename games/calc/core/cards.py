@@ -68,6 +68,22 @@ TASKS: Dict[str, str] = {
     "chain": "连续变化",
 }
 
+# 每个等级固定练一类思维；下拉框和当前卡片共用这份名称。
+LEVEL_NAMES: Dict[int, str] = {
+    1: "数一数",
+    2: "一样多",
+    3: "比多少",
+    4: "合起来",
+    5: "拿走一些",
+    6: "补到目标",
+    7: "拆成两组",
+    8: "缺一个数",
+    9: "连续与多组",
+    10: "拆法找全",
+    11: "凑数组合",
+    12: "带条件找全",
+}
+
 # 答案要写数字的玩法 / 要写"哪边多"的玩法
 _NUM_TASKS = ("count", "add", "subtract", "group", "make", "missing", "chain")
 _SIGN_TASKS = ("compare", "equal")
@@ -291,9 +307,10 @@ def _level_dirs(root) -> List[Path]:
                   key=lambda d: int(d.name))
 
 
-def list_levels(root=PUZZLE_DIR) -> List[Dict[str, int]]:
+def list_levels(root=PUZZLE_DIR) -> List[Dict[str, object]]:
     """每个等级各有多少张卡（广场契约之一）。"""
-    return [{"level": int(d.name), "count": len(list(d.glob("*.txt")))}
+    return [{"level": int(d.name), "count": len(list(d.glob("*.txt"))),
+             "name": LEVEL_NAMES.get(int(d.name), "")}
             for d in _level_dirs(root) if list(d.glob("*.txt"))]
 
 

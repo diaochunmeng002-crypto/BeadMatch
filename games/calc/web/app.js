@@ -231,7 +231,9 @@ function renderCard(p) {
   $('card-title').textContent = name;
   $('card-title').hidden = !name;
 
-  setStatus(`${name ? name + ' · ' : ''}等级 ${p.level} · ${p.task_cn} · ${p.beads} 颗 / ${p.colors} 色 · id ${p.id}`);
+  const levelName = (p.level_name || '').trim();
+  setStatus(`${name ? name + ' · ' : ''}等级 ${p.level}${levelName ? ' · ' + levelName : ''}`
+            + ` · ${p.task_cn} · ${p.beads} 颗 / ${p.colors} 色 · id ${p.id}`);
 }
 
 /** 看答案：大人直接对（页面上不判对错） */
@@ -256,10 +258,10 @@ async function loadLevels() {
     const data = await r.json();
     const sel = $('level');
     sel.innerHTML = '';
-    (data.levels || []).forEach(({ level, count }) => {
+    (data.levels || []).forEach(({ level, count, name }) => {
       const o = document.createElement('option');
       o.value = String(level);
-      o.textContent = `${level} 级（${count} 张）`;
+      o.textContent = `${level} 级 · ${name || '未命名'}（${count} 张）`;
       sel.appendChild(o);
     });
     if (sel.options.length === 0) {

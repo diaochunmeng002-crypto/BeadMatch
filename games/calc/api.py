@@ -76,6 +76,7 @@ def _card_payload(card: c.Card, meta: Dict[str, object]) -> Dict[str, object]:
         "id": meta.get("id", ""),
         "title": meta.get("title", ""),
         "level": int(meta.get("level", 0)),
+        "level_name": c.LEVEL_NAMES.get(int(meta.get("level", 0)), ""),
         "task": card.task,
         "task_cn": c.TASKS.get(card.task, card.task),
         "participants": C.counts_of(card.participants),   # [{color,name,cn,en,emoji,count}]
