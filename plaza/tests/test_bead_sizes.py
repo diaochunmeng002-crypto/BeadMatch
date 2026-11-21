@@ -20,6 +20,7 @@ class BeadSizeTest(unittest.TestCase):
     def test_non_beadmatch_games_use_the_same_bead_size(self) -> None:
         checks = {
             "calc": (".material .dot",),
+            "mathfacts": (".material .dot",),
             "memory": (".material .dot", ".demo .dot"),
             "mathlab": (".material .bead", ".example .bead"),
             "beadcipher": (".bead",),

@@ -1,0 +1,6 @@
+# 广场靠这个文件发现游戏（见 ../../docs/plaza.md §4.1）
+id = "mathfacts"
+name = "串珠算术"
+category = "calc"
+summary = "红色和黄色珠子合起来，熟悉 10 以内基础加法组合"
+order = -35

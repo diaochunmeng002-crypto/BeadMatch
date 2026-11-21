@@ -60,7 +60,7 @@ EXTRA_DIR = Path(__file__).resolve().parent.parent / "extras"
 
 app = FastAPI(
     title="BeadMatch 游戏广场",
-    description="一个程序装多个游戏：串珠（规划）、串珠数感、串珠实验室、推理……"
+    description="一个程序装多个游戏：串珠（规划）、串珠算术、串珠数感、串珠实验室、推理……"
                 "每个游戏的规则和题库都是它自己的，广场只负责「有哪些游戏、怎么开」。",
     version="0.1.0",
 )

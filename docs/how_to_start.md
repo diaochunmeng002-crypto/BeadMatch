@@ -21,6 +21,7 @@ http://127.0.0.1:8000/docs           ← 所有游戏的接口文档（都在一
 | --- | --- |
 | `/` | 广场首页（列出所有游戏） |
 | `/games/beadmatch/` | 宝宝串珠（规划） |
+| `/games/mathfacts/` | 串珠算术 |
 | `/games/calc/` | 串珠数感 |
 | `/games/mathlab/` | 串珠实验室 |
 | `/games/logic/` | 推理 |
@@ -49,7 +50,7 @@ python run.py --puzzles beadsort=games/beadsort/puzzles_kociemba
 
 ## 只想调某一个游戏
 
-七个模块都能单独跑，端口互不打扰（平时用不到，改哪个时方便）：
+各模块都能单独跑，端口互不打扰（平时用不到，改哪个时方便）：
 
 | 游戏 | 命令 | 端口 |
 | --- | --- | --- |
@@ -58,6 +59,7 @@ python run.py --puzzles beadsort=games/beadsort/puzzles_kociemba
 | 推理 | `python -m games.logic.api` | 8010 |
 | 记忆 | `python -m games.memory.api` | 8020 |
 | 串珠数感 | `python -m games.calc.api` | 8030 |
+| 串珠算术 | `python -m games.mathfacts.api` | 8080 |
 | 找规律 | `python -m games.pattern.api` | 8040 |
 | 串珠实验室 | `python -m games.mathlab.api` | 8050 |
 

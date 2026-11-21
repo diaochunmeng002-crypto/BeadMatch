@@ -23,6 +23,7 @@ python run.py --puzzles beadsort=games/beadsort/puzzles_layershuffle --port 8001
 - [推理 http://127.0.0.1:8000/games/logic/](http://127.0.0.1:8000/games/logic/)
 - [记忆 http://127.0.0.1:8000/games/memory/](http://127.0.0.1:8000/games/memory/)
 - [串珠数感 http://127.0.0.1:8000/games/calc/](http://127.0.0.1:8000/games/calc/)
+- [串珠算术 http://127.0.0.1:8000/games/mathfacts/](http://127.0.0.1:8000/games/mathfacts/)
 - [彩珠密令 http://127.0.0.1:8000/games/beadcipher/](http://127.0.0.1:8000/games/beadcipher/)
 - [彩珠机会屋 http://127.0.0.1:8000/games/beadprob/](http://127.0.0.1:8000/games/beadprob/)
 - [接口文档 http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
@@ -71,6 +72,7 @@ python -m games.beadsort.tools.merge games/beadsort/puzzles games/beadsort/puzzl
 python -m games.logic.core.puzzles
 python -m games.memory.core.cards
 python -m games.calc.core.cards
+python -m unittest games.mathfacts.tests.test_app
 python -m games.beadcipher.core.cards --list
 python -m games.beadprob.core.cards --list
 python -m games.beadprob.tools.make_puzzles --fresh

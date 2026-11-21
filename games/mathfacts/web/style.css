@@ -1,0 +1,124 @@
+:root {
+  --bg: #faf9f7;
+  --ink: #33312e;
+  --muted: #8a857f;
+  --card: #fff;
+  --panel: #fff;
+  --border: #d9d5d0;
+  --ok: #2f7d4f;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #17181a;
+    --ink: #ececec;
+    --muted: #9aa0a6;
+    --card: #1e2023;
+    --panel: #212327;
+    --border: #3a3d42;
+    --ok: #4caf72;
+    color-scheme: dark;
+  }
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  padding: 24px 20px 40px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+}
+
+.top {
+  width: 100%;
+  max-width: 46rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+h1 { margin: 0; font-size: 1.25rem; letter-spacing: .02em; }
+.controls, .field { display: flex; align-items: center; gap: 10px; }
+.field { gap: 6px; font-size: .9rem; }
+
+select, button {
+  padding: 7px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--panel);
+  color: inherit;
+  font: inherit;
+  font-size: .9rem;
+  cursor: pointer;
+}
+
+button.primary { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+button:disabled { opacity: .45; cursor: default; }
+
+main { width: 100%; max-width: 46rem; }
+
+.card {
+  margin-top: 18px;
+  padding: 16px 18px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--card);
+}
+
+.label {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: .8rem;
+  font-weight: 600;
+  letter-spacing: .06em;
+}
+
+.materials { display: flex; flex-direction: column; gap: 10px; }
+.material { display: flex; align-items: center; gap: 10px; }
+.material .dots { display: flex; gap: 6px; }
+.material .dot {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  flex: 0 0 auto;
+  box-shadow: inset -2px -3px 6px rgba(0, 0, 0, .18),
+              inset 2px 3px 6px rgba(255, 255, 255, .5);
+}
+.material .name { font-size: 1.05rem; }
+.material .qty { font-size: 1.25rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+.rule { margin: 0; font-size: 1.25rem; line-height: 1.9; }
+.answer { margin: 16px 0 0; color: var(--ok); font-size: 1.3rem; font-weight: 700; }
+.status { margin: 14px 2px 0; color: var(--muted); font-size: .85rem; }
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 36px;
+  transform: translate(-50%, 12px);
+  max-width: 90vw;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 1rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .18s ease, transform .18s ease;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+@media (max-width: 640px) {
+  .top { align-items: flex-start; }
+  .controls { width: 100%; flex-wrap: wrap; }
+}

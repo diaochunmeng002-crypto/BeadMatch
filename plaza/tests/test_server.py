@@ -193,18 +193,25 @@ class HistoryPageTest(unittest.TestCase):
         self.assertNotIn("1 级（", home)            # 等级明细只在游戏页的难度下拉里
 
     def test_math_modules_are_renamed_and_ordered_before_logic(self) -> None:
-        """串珠数感和串珠实验室沿用原 ID，并在首页和导航里排在推理之前。"""
+        """串珠系列沿用原 ID，并在首页和导航里排在推理之前。"""
         home = self.client.get("/").text
         self.assertIn('<span class="name">串珠数感</span>', home)
+        self.assertIn('<span class="name">串珠算术</span>', home)
         self.assertIn('<span class="name">串珠实验室</span>', home)
         self.assertNotIn('<span class="name">计算</span>', home)
         self.assertNotIn('<span class="name">数学实验室</span>', home)
+        self.assertLess(home.index('href="/games/mathfacts/"'),
+                        home.index('href="/games/calc/"'))
         self.assertLess(home.index('href="/games/calc/"'),
                         home.index('href="/games/mathlab/"'))
         self.assertLess(home.index('href="/games/mathlab/"'),
                         home.index('href="/games/logic/"'))
 
         game = self.client.get("/games/logic/").text
+        self.assertLess(game.index('href="/games/mathfacts/">串珠算术</a>'),
+                        game.index('href="/games/calc/">串珠数感</a>'))
+        self.assertLess(game.index('href="/games/calc/">串珠数感</a>'),
+                        game.index('href="/games/mathlab/">串珠实验室</a>'))
         self.assertLess(game.index('href="/games/mathlab/">串珠实验室</a>'),
                         game.index('<span class="here">推理</span>'))
 

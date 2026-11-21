@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BeadMatch · 串珠算术</title>
+<link rel="stylesheet" href="static/style.css?v=20261121a">
+</head>
+<body>
+<header class="top">
+  <h1>串珠算术</h1>
+  <div class="controls">
+    <label class="field">组合组
+      <select id="level"></select>
+    </label>
+    <button id="read">读一遍</button>
+    <button id="peek">看答案</button>
+    <button id="next" class="primary">下一题</button>
+  </div>
+</header>
+
+<main>
+  <section class="card">
+    <h2 class="label">珠子</h2>
+    <div id="materials" class="materials"></div>
+  </section>
+
+  <section class="card">
+    <h2 class="label">题目</h2>
+    <p id="rule" class="rule"></p>
+    <p id="answer" class="answer" hidden></p>
+  </section>
+
+  <p id="status" class="status"></p>
+</main>
+
+<div id="toast" class="toast" aria-live="polite"></div>
+<script src="static/app.js?v=20261121a"></script>
+</body>
+</html>
