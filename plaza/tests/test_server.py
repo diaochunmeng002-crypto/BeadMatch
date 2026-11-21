@@ -175,6 +175,22 @@ class HistoryPageTest(unittest.TestCase):
         self.assertIn("共 ", home)
         self.assertNotIn("1 级（", home)            # 等级明细只在游戏页的难度下拉里
 
+    def test_math_modules_are_renamed_and_ordered_before_logic(self) -> None:
+        """串珠数感和串珠实验室沿用原 ID，并在首页和导航里排在推理之前。"""
+        home = self.client.get("/").text
+        self.assertIn('<span class="name">串珠数感</span>', home)
+        self.assertIn('<span class="name">串珠实验室</span>', home)
+        self.assertNotIn('<span class="name">计算</span>', home)
+        self.assertNotIn('<span class="name">数学实验室</span>', home)
+        self.assertLess(home.index('href="/games/calc/"'),
+                        home.index('href="/games/mathlab/"'))
+        self.assertLess(home.index('href="/games/mathlab/"'),
+                        home.index('href="/games/logic/"'))
+
+        game = self.client.get("/games/logic/").text
+        self.assertLess(game.index('href="/games/mathlab/">串珠实验室</a>'),
+                        game.index('<span class="here">推理</span>'))
+
     def test_history_page_link_points_at_the_puzzle(self) -> None:
         """「打开」得带上题目 id（/games/<游戏>/?p=<id>）—— 光回游戏首页就开成随机一道了。"""
         page = self.client.get("/history").text

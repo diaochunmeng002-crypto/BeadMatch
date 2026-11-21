@@ -178,8 +178,8 @@ def check(req: CheckRequest) -> Dict[str, object]:
 
 
 app = FastAPI(
-    title="BeadMatch · calc",
-    description="计算游戏的题库接口：参与者（哪些颜色各几颗）+ 玩法 + 规则 + 答案。",
+    title="BeadMatch · 串珠数感",
+    description="串珠数感的题库接口：参与者（哪些颜色各几颗）+ 玩法 + 规则 + 答案。",
     version="0.1.0",
 )
 app.include_router(router, prefix=PREFIX)
@@ -191,9 +191,9 @@ app.include_router(router, prefix=PREFIX)
 
 _PLACEHOLDER = """<!doctype html>
 <meta charset="utf-8">
-<title>BeadMatch · 计算（后端）</title>
+<title>BeadMatch · 串珠数感（后端）</title>
 <body style="font-family: sans-serif; padding: 2rem; line-height: 1.8; max-width: 46rem">
-<h1>计算游戏的后端在跑</h1>
+<h1>串珠数感的后端在跑</h1>
 <p>前端还没做（<code>web/index.html</code> 不存在）。接口可以点着看，或者去
   <a href="/docs">/docs</a> 交互式试（POST 的接口只能在那边试）。</p>
 <h3>题目</h3>

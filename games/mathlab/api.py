@@ -1,4 +1,4 @@
-"""数学实验室的后端接口（FastAPI）。
+"""串珠实验室的后端接口（FastAPI）。
 
 职责很小：把演示清单给前端。判定不在后端 —— 孩子拿实物珠子做实验，
 页面给题目、玩法提示，点「看答案」亮出性质、示例摆法和一句为什么。
@@ -29,7 +29,7 @@ GAME_DIR = Path(__file__).resolve().parent
 WEB_DIR = GAME_DIR / "web"
 
 app = FastAPI(
-    title="MathLab · 数学实验室",
+    title="MathLab · 串珠实验室",
     description="用珠子做实验：数量守恒、拆分、均分、位值……",
     version="0.1.0",
 )
@@ -106,7 +106,7 @@ def index() -> str:
     page = WEB_DIR / "index.html"
     if page.exists():
         return page.read_text(encoding="utf-8")
-    return "<!doctype html><meta charset='utf-8'><p>数学实验室：web/index.html 还没做。"
+    return "<!doctype html><meta charset='utf-8'><p>串珠实验室：web/index.html 还没做。"
 
 
 WEB_DIR.mkdir(parents=True, exist_ok=True)
@@ -122,7 +122,7 @@ keep_fresh(app)               # 前端别被浏览器的"启发式缓存"存住�
 def main(argv: Optional[Sequence[str]] = None) -> int:
     import uvicorn
 
-    parser = argparse.ArgumentParser(description="单独跑数学实验室（广场请用 python run.py）")
+    parser = argparse.ArgumentParser(description="单独跑串珠实验室（广场请用 python run.py）")
     parser.add_argument("--host", default="127.0.0.1", help="想让平板/手机连就写 0.0.0.0")
     parser.add_argument("--port", type=int, default=8050)
     parser.add_argument("--reload", action="store_true", help="改代码自动重启（开发用）")

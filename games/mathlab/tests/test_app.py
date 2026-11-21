@@ -21,7 +21,7 @@ class TestMathLab(unittest.TestCase):
     def test_home_page_serves_frontend(self):
         r = client.get("/")
         self.assertEqual(r.status_code, 200)
-        self.assertIn("数学实验室", r.text)
+        self.assertIn("串珠实验室", r.text)
         self.assertIn("学习阶段", r.text)
         self.assertIn('id="level-menu"', r.text)       # 当前等级类型用一行顿号文字
         self.assertIn("static/app.js", r.text)

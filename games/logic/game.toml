@@ -3,3 +3,4 @@ id = "logic"
 name = "推理"
 category = "logic"
 summary = "从线索里推出珠子的顺序"
+order = -10

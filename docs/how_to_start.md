@@ -11,7 +11,7 @@ python run.py
 然后浏览器打开：
 
 ```
-http://127.0.0.1:8000                ← 广场首页（宝宝串珠 / 推理 / 记忆 / 计算）
+http://127.0.0.1:8000                ← 广场首页（串珠数感 / 串珠实验室 / 推理……）
 http://127.0.0.1:8000/games/calc/    ← 某个游戏的页面
 http://127.0.0.1:8000/api/games      ← 有哪些游戏（JSON）
 http://127.0.0.1:8000/docs           ← 所有游戏的接口文档（都在一个页面里）
@@ -21,9 +21,10 @@ http://127.0.0.1:8000/docs           ← 所有游戏的接口文档（都在一
 | --- | --- |
 | `/` | 广场首页（列出所有游戏） |
 | `/games/beadmatch/` | 宝宝串珠（规划） |
+| `/games/calc/` | 串珠数感 |
+| `/games/mathlab/` | 串珠实验室 |
 | `/games/logic/` | 推理 |
 | `/games/memory/` | 记忆 |
-| `/games/calc/` | 计算 |
 
 每个游戏的接口在 `/api/games/<游戏>/...`（例：`/api/games/calc/random?level=1`）。
 前端不用单独起服务，后端顺手托管了每个游戏的 `web/`。
@@ -56,9 +57,9 @@ python run.py --puzzles beadsort=games/beadsort/puzzles_kociemba
 | 竞技串珠 | `python -m games.beadsort.api` | 8000（跟宝宝串珠同一个默认端口，别同时开；换端口用 `--port`） |
 | 推理 | `python -m games.logic.api` | 8010 |
 | 记忆 | `python -m games.memory.api` | 8020 |
-| 计算 | `python -m games.calc.api` | 8030 |
+| 串珠数感 | `python -m games.calc.api` | 8030 |
 | 找规律 | `python -m games.pattern.api` | 8040 |
-| 数学实验室 | `python -m games.mathlab.api` | 8050 |
+| 串珠实验室 | `python -m games.mathlab.api` | 8050 |
 
 单独跑时页面在 `/`、接口在 `/api/<游戏>/...`（跟以前一模一样）——
 游戏里的前端代码两种跑法共用，广场会往页面里注入接口基址，不用改。
