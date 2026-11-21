@@ -14,6 +14,7 @@ class HistoryTest(unittest.TestCase):
     def setUp(self) -> None:
         self.db = Path(__file__).resolve().parent / ".tmp_history_test.db"
         self._remove()
+        os.environ.pop("BEADMATCH_HISTORY", None)
         os.environ["BEADMATCH_HISTORY_DB"] = str(self.db)
 
     def tearDown(self) -> None:
