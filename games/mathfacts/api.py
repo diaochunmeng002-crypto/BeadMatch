@@ -1,4 +1,4 @@
-"""串珠算术接口：按第一个加数分组提供 16 个 10 以内基础组合。"""
+"""串珠算术接口：先提供“凑10”组，再按第一个加数提供其余基础组合。"""
 
 from __future__ import annotations
 
@@ -96,8 +96,8 @@ def api_next(
 
 app = FastAPI(
     title="BeadMatch · 串珠算术",
-    description="两种颜色的珠子合起来，反复熟悉基础加法组合。",
-    version="0.1.0",
+    description="先练凑10，再用两种颜色的珠子熟悉其余基础加法组合。",
+    version="0.2.0",
 )
 app.include_router(router, prefix="/api/mathfacts")
 
