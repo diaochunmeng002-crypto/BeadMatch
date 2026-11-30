@@ -1,8 +1,8 @@
 """串珠算术的固定组合池。
 
 每个组合只保留第一个加数不大于第二个加数的一种写法，并且两数之和不超过
-10。第 1 组专门练习凑 10；其余按第一个加数分组，从 1+x 到 4+x，
-共 5 组 25 个组合。
+10。第 1 组专门练习凑 10，第 2 组练习相同加数；其余按第一个加数分组，
+从 1+x 到 4+x，共 6 组 26 个题目位置。
 """
 
 from __future__ import annotations
@@ -21,20 +21,21 @@ COLOR_EMOJI = {
 
 LEVEL_NAMES = {
     1: "凑10",
-    2: "1 + x",
-    3: "2 + x",
-    4: "3 + x",
-    5: "4 + x",
+    2: "相同加数",
+    3: "1 + x",
+    4: "2 + x",
+    5: "3 + x",
+    6: "4 + x",
 }
 
-# 先学凑 10，再把其余组合按第一个加数分组。
-# 原来的 5+x 只有 5+5 一道，抽进“凑10”后不再单独成组。
+# 5+5 同时属于“凑10”和“相同加数”。
 LEVELS: Dict[int, List[Tuple[int, int]]] = {
     1: [(1, 9), (2, 8), (3, 7), (4, 6), (5, 5)],
-    2: [(1, second) for second in range(1, 9)],
-    3: [(2, second) for second in range(2, 8)],
-    4: [(3, second) for second in range(3, 7)],
-    5: [(4, 4), (4, 5)],
+    2: [(1, 1), (2, 2), (3, 3), (4, 4), (5, 5)],
+    3: [(1, second) for second in range(2, 9)],
+    4: [(2, second) for second in range(3, 8)],
+    5: [(3, second) for second in range(4, 7)],
+    6: [(4, 5)],
 }
 
 
@@ -56,7 +57,12 @@ class Fact:
 
     @property
     def id(self) -> str:
-        return "%d-%d" % (self.left, self.right)
+        base = "%d-%d" % (self.left, self.right)
+        first_level = next(
+            level for level in sorted(LEVELS)
+            if (self.left, self.right) in LEVELS[level]
+        )
+        return base if self.level == first_level else "%s-%d" % (base, self.level)
 
     @property
     def total(self) -> int:
@@ -93,11 +99,17 @@ def list_levels() -> List[Dict[str, object]]:
 
 def load_fact(fact_id: str) -> Fact:
     try:
-        left, right = (int(part) for part in fact_id.split("-", 1))
+        parts = [int(part) for part in fact_id.split("-")]
     except (TypeError, ValueError):
         raise LookupError("没有这个组合：%s" % fact_id)
-    for level, pairs in LEVELS.items():
-        if (left, right) in pairs:
+    if len(parts) == 2:
+        left, right = parts
+        for level, pairs in LEVELS.items():
+            if (left, right) in pairs:
+                return Fact(level, left, right)
+    elif len(parts) == 3:
+        left, right, level = parts
+        if (left, right) in LEVELS.get(level, []):
             return Fact(level, left, right)
     raise LookupError("没有这个组合：%s" % fact_id)
 

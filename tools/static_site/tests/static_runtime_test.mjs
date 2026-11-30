@@ -57,7 +57,7 @@ async function json(url, init) {
 }
 
 const levels = await json("http://localhost/BeadMatch/api/games/mathfacts/levels");
-assert.equal(levels.total, 25);
+assert.equal(levels.total, 26);
 
 const next = await json(
   "http://localhost/BeadMatch/api/games/mathfacts/next?level=1&after=1-9",

@@ -35,7 +35,7 @@ def levels() -> Dict[str, object]:
 
 
 @router.get("/puzzles")
-def puzzles(level: Optional[int] = Query(None, ge=1, le=5)) -> Dict[str, object]:
+def puzzles(level: Optional[int] = Query(None, ge=1, le=6)) -> Dict[str, object]:
     rows = [
         fact for fact in f.all_facts()
         if level is None or fact.level == level
@@ -59,7 +59,7 @@ def card(fact_id: str) -> Dict[str, object]:
 
 @router.get("/random")
 def api_random(
-    level: int = Query(1, ge=1, le=5),
+    level: int = Query(1, ge=1, le=6),
     exclude: Optional[str] = Query(None),
 ) -> Dict[str, object]:
     try:
@@ -78,7 +78,7 @@ def api_random(
 
 @router.get("/next")
 def api_next(
-    level: int = Query(1, ge=1, le=5),
+    level: int = Query(1, ge=1, le=6),
     after: Optional[str] = Query(None),
 ) -> Dict[str, object]:
     """按固定顺序返回下一题；当前组最后一题之后回到第一题。"""
@@ -96,8 +96,8 @@ def api_next(
 
 app = FastAPI(
     title="BeadMatch · 串珠算术",
-    description="先练凑10，再用两种颜色的珠子熟悉其余基础加法组合。",
-    version="0.2.0",
+    description="先练凑10和相同加数，再用两种颜色的珠子熟悉其余基础加法组合。",
+    version="0.3.1",
 )
 app.include_router(router, prefix="/api/mathfacts")
 

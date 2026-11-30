@@ -61,7 +61,7 @@ class StaticBuildTest(unittest.TestCase):
                     encoding="utf-8"
                 )
             )
-            self.assertEqual(levels["total"], 25)
+            self.assertEqual(levels["total"], 26)
             puzzle = json.loads(
                 (out / "data" / "games" / "mathfacts" / "puzzles" / "1-1.json").read_text(
                     encoding="utf-8"

@@ -13,18 +13,19 @@ client = TestClient(app)
 
 
 class TestMathFacts(unittest.TestCase):
-    def test_levels_group_by_first_addend(self):
+    def test_levels_put_special_groups_first(self):
         body = client.get("/api/mathfacts/levels").json()
-        self.assertEqual(body["total"], 25)
-        self.assertEqual([row["level"] for row in body["levels"]], list(range(1, 6)))
-        self.assertEqual([row["count"] for row in body["levels"]], [5, 8, 6, 4, 2])
+        self.assertEqual(body["total"], 26)
+        self.assertEqual([row["level"] for row in body["levels"]], list(range(1, 7)))
+        self.assertEqual([row["count"] for row in body["levels"]], [5, 5, 7, 5, 3, 1])
         self.assertEqual([row["name"] for row in body["levels"]],
-                         ["凑10", "1 + x", "2 + x", "3 + x", "4 + x"])
+                         ["凑10", "相同加数", "1 + x", "2 + x", "3 + x", "4 + x"])
         self.assertEqual(
             body["levels"][0]["range"],
             "1+9、2+8、3+7、4+6、5+5",
         )
-        self.assertEqual(body["levels"][-1]["range"], "4+4、4+5")
+        self.assertEqual(body["levels"][1]["range"], "1+1、2+2、3+3、4+4、5+5")
+        self.assertEqual(body["levels"][-1]["range"], "4+5")
 
     def test_tens_form_the_first_level(self):
         listing = client.get("/api/mathfacts/puzzles", params={"level": 1}).json()
@@ -35,6 +36,18 @@ class TestMathFacts(unittest.TestCase):
         for row in listing["puzzles"]:
             self.assertEqual(row["level_name"], "凑10")
             self.assertEqual(row["beads"], 10)
+
+    def test_same_addends_form_the_second_level(self):
+        listing = client.get("/api/mathfacts/puzzles", params={"level": 2}).json()
+        self.assertEqual(
+            [row["id"] for row in listing["puzzles"]],
+            ["1-1", "2-2", "3-3", "4-4", "5-5-2"],
+        )
+        for row in listing["puzzles"]:
+            self.assertEqual(row["level_name"], "相同加数")
+            self.assertEqual(row["left"], row["right"])
+        self.assertEqual(client.get("/api/mathfacts/puzzles/5-5").json()["level"], 1)
+        self.assertEqual(client.get("/api/mathfacts/puzzles/5-5-2").json()["level"], 2)
 
     def test_question_has_no_story(self):
         body = client.get("/api/mathfacts/puzzles/2-8").json()
@@ -55,14 +68,11 @@ class TestMathFacts(unittest.TestCase):
         self.assertEqual(one["rule"], "红色 1 颗 + 黄色 1 颗，一共有几颗？")
 
     def test_last_level_contains_the_remaining_four_plus_group(self):
-        listing = client.get("/api/mathfacts/puzzles", params={"level": 5}).json()
-        self.assertEqual(listing["count"], 2)
-        self.assertEqual(
-            [row["id"] for row in listing["puzzles"]],
-            ["4-4", "4-5"],
-        )
-        picked = client.get("/api/mathfacts/random", params={"level": 5}).json()
-        self.assertIn(picked["id"], {"4-4", "4-5"})
+        listing = client.get("/api/mathfacts/puzzles", params={"level": 6}).json()
+        self.assertEqual(listing["count"], 1)
+        self.assertEqual(listing["puzzles"][0]["id"], "4-5")
+        picked = client.get("/api/mathfacts/random", params={"level": 6}).json()
+        self.assertEqual(picked["id"], "4-5")
 
     def test_random_can_exclude_current_fact(self):
         first = client.get("/api/mathfacts/random", params={"level": 2}).json()
@@ -74,29 +84,29 @@ class TestMathFacts(unittest.TestCase):
 
     def test_next_follows_order_and_wraps_within_level(self):
         self.assertEqual(
-            client.get("/api/mathfacts/next", params={"level": 3}).json()["id"],
-            "2-2",
+            client.get("/api/mathfacts/next", params={"level": 4}).json()["id"],
+            "2-3",
         )
         self.assertEqual(
             client.get("/api/mathfacts/next", params={
-                "level": 3,
-                "after": "2-2",
+                "level": 4,
+                "after": "2-3",
+            }).json()["id"],
+            "2-4",
+        )
+        self.assertEqual(
+            client.get("/api/mathfacts/next", params={
+                "level": 4,
+                "after": "2-7",
             }).json()["id"],
             "2-3",
         )
         self.assertEqual(
             client.get("/api/mathfacts/next", params={
-                "level": 3,
-                "after": "2-7",
-            }).json()["id"],
-            "2-2",
-        )
-        self.assertEqual(
-            client.get("/api/mathfacts/next", params={
-                "level": 5,
+                "level": 6,
                 "after": "4-5",
             }).json()["id"],
-            "4-4",
+            "4-5",
         )
 
     def test_frontend_and_unknown_fact(self):
