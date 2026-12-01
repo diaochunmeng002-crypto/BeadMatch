@@ -51,7 +51,7 @@ class StaticBuildTest(unittest.TestCase):
                 client=TestClient(app),
             )
             self.assertEqual(marker["games"], 1)
-            self.assertEqual(marker["extras"], 6)
+            self.assertEqual(marker["extras"], 7)
 
             site = json.loads((out / "data" / "site.json").read_text(encoding="utf-8"))
             self.assertEqual([row["id"] for row in site["games"]], ["mathfacts"])
