@@ -345,6 +345,7 @@ class HistoryPageTest(unittest.TestCase):
                         home.index('href="/stars"'))
         for extra_id, name in (("slingshot", "弹弓"), ("pitchpot", "投壶"),
                                ("pickleball", "匹克球"), ("boardfeather", "板羽球"),
+                               ("bouncyball", "弹弹球"),
                                ("tabletennis", "乒乓球"),
                                ("badminton", "羽毛球")):
             self.assertIn('href="/extras/%s"' % extra_id, home)
@@ -355,10 +356,12 @@ class HistoryPageTest(unittest.TestCase):
         self.assertIn("照着动作卡练接球、平衡和进阶招式。", home)
         self.assertIn("从托球走动、接抛练到双拍、对墙和两人连续对打。", home)
         self.assertIn("从握拍托羽、原地上挑和落地停拍，再练对墙轻推、低手发球与合作对拍。", home)
+        self.assertIn("单人用手、球拍和脚玩彩球，也能两人抛接、拍打和踢传。", home)
         self.assertIn("无台也能练球感与对墙，有台再练发球、落点和正反手。", home)
         self.assertIn("让羽球停稳、向上挑高，再练发球和连续来回。", home)
         self.assertEqual(home.count("共 5 级"), 2)
         self.assertEqual(home.count("共 6 级"), 1)
+        self.assertEqual(home.count("共 10 级"), 1)
         self.assertEqual(home.count("共 21 级"), 1)
         self.assertEqual(home.count("共 22 级"), 1)
         self.assertEqual(home.count("共 7 级"), 1)
@@ -375,6 +378,7 @@ class HistoryPageTest(unittest.TestCase):
         self.assertIn('href="/extras/kendama">剑玉</a>', game)
         for extra_id, name in (("slingshot", "弹弓"), ("pitchpot", "投壶"),
                                ("pickleball", "匹克球"), ("boardfeather", "板羽球"),
+                               ("bouncyball", "弹弹球"),
                                ("tabletennis", "乒乓球"),
                                ("badminton", "羽毛球")):
             self.assertIn('href="/extras/%s">%s</a>' % (extra_id, name), game)
@@ -430,6 +434,7 @@ class HistoryPageTest(unittest.TestCase):
             ("pitchpot", "投壶", 5),
             ("pickleball", "匹克球", 21),
             ("boardfeather", "板羽球", 6),
+            ("bouncyball", "弹弹球", 10),
             ("tabletennis", "乒乓球", 22),
             ("badminton", "羽毛球", 7),
         ):
@@ -439,8 +444,32 @@ class HistoryPageTest(unittest.TestCase):
             self.assertEqual(page.text.count("<option value="), count, extra_id)
             self.assertIn('id="plaza-star"', page.text, extra_id)
             self.assertIn("GAME_ID = %s" % ('"' + extra_id + '"'), page.text)
-            if extra_id not in {"pickleball", "boardfeather", "tabletennis"}:
+            if extra_id not in {"pickleball", "boardfeather", "bouncyball", "tabletennis"}:
                 self.assertNotIn("<optgroup", page.text, extra_id)
+
+    def test_bouncyball_covers_solo_paddle_foot_and_partner_play(self) -> None:
+        """弹弹球围绕柔软的橡胶丝彩球安排单人、双人手脚拍玩法，不设结束条件。"""
+        page = self.client.get("/extras/bouncyball")
+        self.assertEqual(page.status_code, 200)
+        self.assertEqual(page.text.count("<option value="), 10)
+        self.assertEqual(page.text.count("<optgroup label="), 4)
+        for group in ("手玩彩球", "拍打彩球", "脚玩彩球", "双人合作"):
+            self.assertIn('<optgroup label="%s">' % group, page.text)
+        for text in (
+            "把彩球轻轻向上抛，再用双手接住",
+            "让彩球在两只手之间来回",
+            "用拍面把彩球轻轻弹起来",
+            "左右手各拿一只拍，让彩球在拍面之间来回",
+            "用拍子两面轮流轻弹彩球",
+            "用脚背把彩球轻轻踢起来",
+            "左右脚轮流把彩球踢起，再用手接住",
+            "两个人用双手把彩球送来送去",
+            "两个人用拍子轻轻互相送球",
+            "用手抛、用脚踢、再用手接",
+        ):
+            self.assertIn(text, page.text)
+        self.assertNotIn("板拍", page.text)
+        self.assertNotIn('<div class="pass">', page.text)
 
     def test_board_feather_uses_six_basic_skill_levels(self) -> None:
         """板羽球只保留六个基础动作，不加入闯关道具和成功次数条件。"""
