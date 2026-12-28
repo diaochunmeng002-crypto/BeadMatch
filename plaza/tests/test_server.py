@@ -361,7 +361,7 @@ class HistoryPageTest(unittest.TestCase):
         self.assertIn("让羽球停稳、向上挑高，再练发球和连续来回。", home)
         self.assertEqual(home.count("共 5 级"), 2)
         self.assertEqual(home.count("共 6 级"), 1)
-        self.assertEqual(home.count("共 10 级"), 1)
+        self.assertEqual(home.count("共 11 级"), 1)
         self.assertEqual(home.count("共 21 级"), 1)
         self.assertEqual(home.count("共 22 级"), 1)
         self.assertEqual(home.count("共 7 级"), 1)
@@ -434,7 +434,7 @@ class HistoryPageTest(unittest.TestCase):
             ("pitchpot", "投壶", 5),
             ("pickleball", "匹克球", 21),
             ("boardfeather", "板羽球", 6),
-            ("bouncyball", "弹弹球", 10),
+            ("bouncyball", "弹弹球", 11),
             ("tabletennis", "乒乓球", 22),
             ("badminton", "羽毛球", 7),
         ):
@@ -451,7 +451,7 @@ class HistoryPageTest(unittest.TestCase):
         """弹弹球围绕柔软的橡胶丝彩球安排单人、双人手脚拍玩法，不设结束条件。"""
         page = self.client.get("/extras/bouncyball")
         self.assertEqual(page.status_code, 200)
-        self.assertEqual(page.text.count("<option value="), 10)
+        self.assertEqual(page.text.count("<option value="), 11)
         self.assertEqual(page.text.count("<optgroup label="), 4)
         for group in ("手玩彩球", "拍打彩球", "脚玩彩球", "双人合作"):
             self.assertIn('<optgroup label="%s">' % group, page.text)
@@ -463,6 +463,7 @@ class HistoryPageTest(unittest.TestCase):
             "用拍子两面轮流轻弹彩球",
             "用脚背把彩球轻轻踢起来",
             "左右脚轮流把彩球踢起，再用手接住",
+            "两个人坐在椅子上，把彩球轻轻抛来抛去",
             "两个人用双手把彩球送来送去",
             "两个人用拍子轻轻互相送球",
             "用手抛、用脚踢、再用手接",
